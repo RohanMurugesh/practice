@@ -1,0 +1,30 @@
+from collections import deque   # Import deque because BFS uses a queue
+
+def bfs(graph, start):
+    visited = set()          # To keep track of visited nodes
+    queue = deque([start])   # Initialize queue with the start node
+    
+    while queue:                 # While there are nodes to process
+        node = queue.popleft()   # Get the first element in queue
+        
+        if node not in visited:
+            print(node, end=" ")  # Process the node
+            visited.add(node)     # Mark as visited
+            
+            # Add all unvisited neighbors to the queue
+            for neighbor in graph[node]:      # graph[node] gives the neighbors of the node
+                if neighbor not in visited:   # If not visited, add to the queue 
+                    queue.append(neighbor)    # Add to queue
+
+# Example graph represented as adjacency list
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': ['F'],
+    'F': []
+}
+
+print("BFS traversal starting from A:")  
+bfs(graph , 'A')    # why A? because A is the starting node
