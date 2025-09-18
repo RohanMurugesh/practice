@@ -1,0 +1,23 @@
+def dfs(graph, node, visited=None):   # DFS uses recursion (stack)
+    if visited is None:               #if visited is not provided
+        visited = set()               
+    
+    if node not in visited:
+        print(node, end=" ")   # Process the node
+        visited.add(node)
+        
+        for neighbor in graph[node]:
+            dfs(graph, neighbor, visited)
+
+# Example graph as adjacency list
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': ['F'],
+    'F': []
+}
+
+print("DFS traversal starting from A:")
+dfs(graph, 'A')
